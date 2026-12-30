@@ -1,21 +1,23 @@
-# Maintainer: Nathaniel Maia <natemaia10@gmail.com>
+# Maintainer: ArchLabs
 
 pkgname=archlabs-keyring
-pkgver=2022.11.11
+pkgver=2026.12.30
 pkgrel=1
 pkgdesc='ArchLabs keyring'
-url='https://bitbucket.org/archlabslinux/keyring'
+url='https://github.com/ArchLabs/pkgbuilds'
 arch=('x86_64')
 license=(GPL)
 install=${pkgname}.install
 groups=('archlabs')
-source=(git+$url.git)
-sha256sums=('SKIP')
+# archlabs.gpg      all public keys listed in the files below, made with `gpg --export <fingerprint>...`
+# archlabs-trusted  fingerprints which are trusted to sign packages
+# archlabs-revoked  fingerprints which are no longer trusted, the private keys for these are lost
+source=(archlabs.gpg archlabs-trusted archlabs-revoked)
+sha256sums=('5b084124c98ff0789e6204d324f54a535526a28b54c84b7924db0b22a4e55f62'
+            '925b28bc1bc60455d053b55b6a29c8ddfe726c3cd7c4a78bd036cb9eef7335d2'
+            '402d7be521676999d379d61a7391d72c04f76662942c2a2c15780d059710dccb')
 
 package() {
-    cd keyring/ || return
-    mkdir -p $pkgdir/usr/share/pacman/keyrings
-    install -m 644 archlabs-trusted $pkgdir/usr/share/pacman/keyrings
-    install -m 644 archlabs-revoked $pkgdir/usr/share/pacman/keyrings
-    install -m 644 archlabs.gpg $pkgdir/usr/share/pacman/keyrings
+    install -d "$pkgdir/usr/share/pacman/keyrings"
+    install -m 644 archlabs.gpg archlabs-trusted archlabs-revoked "$pkgdir/usr/share/pacman/keyrings"
 }

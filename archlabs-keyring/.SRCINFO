@@ -1,13 +1,17 @@
 pkgbase = archlabs-keyring
 	pkgdesc = ArchLabs keyring
-	pkgver = 2022.11.11
+	pkgver = 2026.12.30
 	pkgrel = 1
-	url = https://bitbucket.org/archlabslinux/keyring
+	url = https://github.com/ArchLabs/pkgbuilds
 	install = archlabs-keyring.install
 	arch = x86_64
 	groups = archlabs
 	license = GPL
-	source = git+https://bitbucket.org/archlabslinux/keyring.git
-	sha256sums = SKIP
+	source = archlabs.gpg
+	source = archlabs-trusted
+	source = archlabs-revoked
+	sha256sums = 5b084124c98ff0789e6204d324f54a535526a28b54c84b7924db0b22a4e55f62
+	sha256sums = 925b28bc1bc60455d053b55b6a29c8ddfe726c3cd7c4a78bd036cb9eef7335d2
+	sha256sums = 402d7be521676999d379d61a7391d72c04f76662942c2a2c15780d059710dccb
 
 pkgname = archlabs-keyring
